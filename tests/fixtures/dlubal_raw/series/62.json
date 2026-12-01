@@ -1,0 +1,27 @@
+{"seriesTable": {"id": 62, "categoryId": 132, "name": "CE", "description": "Welded I-Sections", "standard": "NBR 15279", "manufacturer": "--", "manufacturingName": "Welded", "url": "series-ce-nbr-15279",
+ "sections": [
+  {"id": 1306, "name": "CE 100x11", "url": "ce-100x11-nbr-15279", "errorMsg": null, "branches": [
+    {"name": "Geometry", "order": 1, "parameters": [
+      {"id": "h", "symbol": "h", "unit": "mm", "description": "Depth", "value": "100.0", "valueJson": "100.0"},
+      {"id": "t_w", "symbol": "t<sub>w</sub>", "unit": "mm", "description": "Web thickness", "value": "4.8", "valueJson": "4.8"}]},
+    {"name": "Sectional Area", "order": 4, "parameters": [
+      {"id": "A", "symbol": "A", "unit": "cm<sup>2</sup>", "description": "Sectional area", "value": "13.80", "valueJson": "13.80"}]},
+    {"name": "Bending", "order": 5, "parameters": [
+      {"id": "I_y", "symbol": "I<sub>y</sub>", "unit": "cm<sup>4</sup>", "description": "Area moment of inertia about y-axis", "value": "245.00", "valueJson": "245.00"},
+      {"id": "j_y", "symbol": "i<sub>y</sub>", "unit": "mm", "description": "Radius of gyration about y-axis", "value": "42.1", "valueJson": "42.1"},
+      {"id": "S_y_max", "symbol": "max S<sub>y</sub>", "unit": "cm<sup>3</sup>", "description": "Maximum statical moment of area about y-axis", "value": "27.50", "valueJson": "27.50"}]},
+    {"name": "Warping", "order": 8, "parameters": [
+      {"id": "I_omega_SC", "symbol": "I<sub>&omega;</sub>", "unit": "cm<sup>6</sup>", "description": "Warping constant with respect to shear center", "value": "1796.00", "valueJson": "1796.00"}]},
+    {"name": "Plasticity", "order": 10, "parameters": [
+      {"id": "alpha_pl_y", "symbol": "&alpha;<sub>pl,y</sub>", "unit": "--", "description": "Plastic shape factor about y-axis", "value": "1.122", "valueJson": "1.122"}]},
+    {"name": "Other", "order": 13, "parameters": [
+      {"id": "A_m", "symbol": "A<sub>m</sub>", "unit": "m<sup>2</sup>/m", "description": "Surface area per unit length", "value": "0.591", "valueJson": "0.591"},
+      {"id": "A_m_V", "symbol": "A<sub>m</sub>/V", "unit": "1/m", "description": "Section factor", "value": "427.899", "valueJson": "427.899"},
+      {"id": "note", "symbol": "n", "unit": "--", "description": "Missing value", "value": "--", "valueJson": "--"},
+      {"id": "odd", "symbol": "q", "unit": "--", "description": "Not numeric", "value": "see table", "valueJson": "see table"}]}
+  ]},
+  {"id": 1307, "name": "CE 100x12", "url": "ce-100x12-nbr-15279", "errorMsg": null, "branches": [
+    {"name": "Sectional Area", "order": 4, "parameters": [
+      {"id": "A", "symbol": "A", "unit": "cm<sup>2</sup>", "description": "Sectional area", "value": "15.10", "valueJson": "15.10"}]}
+  ]}
+ ]}}

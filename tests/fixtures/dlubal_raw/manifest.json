@@ -1,0 +1,12 @@
+{
+  "generated": "2026-10-05T00:00:00Z",
+  "unitType": 1,
+  "categories": [
+    {"id": 132, "name": "I_S", "description": "I-Beams, H-Beams", "sectionId": 2, "sectionName": "Standardized - Steel", "url": "i-beams-h-beams", "seriesCount": 2}
+  ],
+  "series": [
+    {"id": 62, "name": "CE", "title": "CE | NBR 15279", "url": "series-ce-nbr-15279", "standard": "NBR 15279", "manufacturer": "--", "region": "Brazil", "shape": "Parallel flange I-sections", "manufacturingName": "Welded", "categoryId": 132, "sectionId": 2, "sectionName": "Standardized - Steel", "expectedSections": 2, "isValid": true},
+    {"id": 63, "name": "EMPTY", "title": "EMPTY", "url": "series-empty", "standard": null, "manufacturer": "--", "region": null, "shape": null, "manufacturingName": "Welded", "categoryId": 132, "sectionId": 2, "sectionName": "Standardized - Steel", "expectedSections": 1, "isValid": false},
+    {"id": 64, "name": "NEVER", "title": "NEVER", "url": "series-never-captured", "standard": null, "manufacturer": "--", "region": null, "shape": null, "manufacturingName": "Welded", "categoryId": 132, "sectionId": 2, "sectionName": "Standardized - Steel", "expectedSections": 5, "isValid": true}
+  ]
+}
