@@ -178,19 +178,20 @@ class _SectionSession(_Session):
         if path is None or not path.is_file():
             raise Refusal("CATALOGUE_NOT_FOUND", "no beam catalogue; pass 'catalogue' or set ANYSECTION_BEAM_DB",
                           path="$.catalogue")
-        key = (str(path),)
+        state = ()
         # A commit in WAL mode changes only the -wal file until the checkpoint.
         for part in (path, path.with_name(path.name + "-wal")):
             if part.exists():
                 status = part.stat()
-                key += (status.st_mtime_ns, status.st_ctime_ns, status.st_ino, status.st_size)
-        if key not in self._loaded:
+                state += (status.st_mtime_ns, status.st_ctime_ns, status.st_ino, status.st_size)
+        if self._loaded.get(str(path), (None, None))[0] != state:
             catalogue = BeamSectionCatalog(path)
             try:
-                self._loaded[key] = (str(path), catalogue, catalogue.find())
+                self._loaded[str(path)] = (state, (str(path), catalogue, catalogue.find()))
+                self._resolved.clear()  # holds sections of the replaced version
             except sqlite3.DatabaseError as error:
                 raise Refusal("CATALOGUE_UNREADABLE", f"not a beam catalogue: {error}", path="$.catalogue") from None
-        return self._loaded[key]
+        return self._loaded[str(path)][1]
 
     def _properties(self, section, orientation):
         """Resolved SI properties keyed with units; the owner's resolver does the work."""

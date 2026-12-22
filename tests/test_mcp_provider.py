@@ -137,3 +137,16 @@ def test_an_update_still_in_the_wal_is_seen(catalogue, tmp_path):
         assert session.call("search", arguments)["sections"][0]["web_height_mm"] == 90.0
     finally:
         writer.close()
+
+
+def test_the_cache_holds_one_entry_per_catalogue_file(catalogue, tmp_path):
+    import os
+
+    path = tmp_path / "beams.sqlite"
+    path.write_bytes(catalogue.read_bytes())
+    session = _session(tmp_path)
+    for step in range(1, 4):
+        status = path.stat()
+        os.utime(path, ns=(status.st_atime_ns, status.st_mtime_ns + step * 1_000_000_000))
+        assert session.call("search", {"catalogue": "beams.sqlite"})["total"] == 5
+    assert len(session._loaded) == 1
