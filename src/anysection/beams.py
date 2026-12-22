@@ -46,6 +46,7 @@ import json
 from pathlib import Path
 import sqlite3
 from typing import Any, Iterator
+from urllib.parse import quote
 
 _SCHEMA_VERSION = 2
 SITE = "https://www.dlubal.com/en/cross-section-properties/"
@@ -207,7 +208,8 @@ class BeamSectionCatalog:
             raise FileNotFoundError(self.path)
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(f"file:{self.path.as_posix()}?mode=ro", uri=True)
+        # Percent-encoded: '#' or '?' in a file name would cut off mode=ro.
+        connection = sqlite3.connect(f"file:{quote(self.path.as_posix(), safe='/:')}?mode=ro", uri=True)
         connection.row_factory = sqlite3.Row
         return connection
 

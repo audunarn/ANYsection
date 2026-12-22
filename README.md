@@ -322,6 +322,8 @@ anymcp serve --domains section
 
 Limits: read only. The catalogue is the `catalogue` argument (under `--root`) or the
 installed default (`ANYSECTION_BEAM_DB`, package data, `./beam_sections.sqlite`).
+The default is configured by the user, never chosen by the caller, may lie outside
+the `--root` folders, and every result names the file it came from.
 Dimensions are mm. Resolved properties (SI) and filtering on them need ANYfeSolver.
 A result over the host's size limit is refused; page with `limit` (about 150 sections
 fit). The full property catalogue (`SectionCatalog`) is not offered, because opening

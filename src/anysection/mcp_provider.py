@@ -178,8 +178,12 @@ class _SectionSession(_Session):
         if path is None or not path.is_file():
             raise Refusal("CATALOGUE_NOT_FOUND", "no beam catalogue; pass 'catalogue' or set ANYSECTION_BEAM_DB",
                           path="$.catalogue")
-        status = path.stat()
-        key = (str(path), status.st_mtime_ns, status.st_size)
+        key = (str(path),)
+        # A commit in WAL mode changes only the -wal file until the checkpoint.
+        for part in (path, path.with_name(path.name + "-wal")):
+            if part.exists():
+                status = part.stat()
+                key += (status.st_mtime_ns, status.st_ctime_ns, status.st_ino, status.st_size)
         if key not in self._loaded:
             catalogue = BeamSectionCatalog(path)
             try:
@@ -304,7 +308,8 @@ class _Provider:
         "width). Resolved properties are SI (m2, m4), computed by ANYfeSolver from the four dimensions "
         "(fillets ignored; area_deviation compares with the published area). L-bulb entries are equivalent "
         "angles (derived=true); their weak-axis inertia is not fitted. search -> get. To choose a section, "
-        "filter by required minima and order_by area_m2. No I, channel or hollow sections."
+        "filter by required minima and order_by area_m2. No I, channel or hollow sections. Without 'catalogue' "
+        "the installed one is used, which may be outside the roots; results name it."
     )
     operations = OPERATIONS
 

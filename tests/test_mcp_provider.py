@@ -104,3 +104,36 @@ def test_without_the_solver_dimensions_remain_and_filters_refuse(call, monkeypat
     with pytest.raises(ValueError) as caught:
         call("search", filters=[{"property": "area_m2", "min": 0}])
     assert caught.value.code == "PROPERTY_RESOLVER_UNAVAILABLE"
+
+
+def _session(folder):
+    return provider().open({"resolve_read": lambda name: folder / name})
+
+
+@pytest.mark.parametrize("name", ["beams#2026.sqlite", "beams%41.sqlite"])
+def test_catalogue_file_names_with_uri_characters(catalogue, tmp_path, name):
+    (tmp_path / name).write_bytes(catalogue.read_bytes())
+    found = _session(tmp_path).call("search", {"catalogue": name})
+    assert found["total"] == 5
+    assert [item.name for item in tmp_path.iterdir()] == [name]
+
+
+def test_an_update_still_in_the_wal_is_seen(catalogue, tmp_path):
+    import sqlite3
+
+    path = tmp_path / "beams.sqlite"
+    path.write_bytes(catalogue.read_bytes())
+    writer = sqlite3.connect(path)
+    try:
+        writer.execute("PRAGMA journal_mode=WAL")
+        writer.execute("PRAGMA wal_autocheckpoint=0")
+        session = _session(tmp_path)
+        arguments = {"catalogue": "beams.sqlite", "contains": "EA 110x110x12"}
+        assert session.call("search", arguments)["sections"][0]["web_height_mm"] == 98.0
+        before = path.stat()
+        writer.execute("UPDATE beam_sections SET hw = 90 WHERE name = 'EA 110x110x12'")
+        writer.commit()
+        assert (path.stat().st_size, path.stat().st_mtime_ns) == (before.st_size, before.st_mtime_ns)
+        assert session.call("search", arguments)["sections"][0]["web_height_mm"] == 90.0
+    finally:
+        writer.close()
