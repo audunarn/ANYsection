@@ -309,3 +309,22 @@ Original source code is licensed under the [Mozilla Public License 2.0](LICENSE)
 Original narrative documentation is licensed under [CC BY 4.0](docs/LICENSE.md);
 embedded code and configuration remain MPL-2.0. Third-party catalogue data,
 quotations and resources retain their owners’ terms and are not relicensed.
+
+## Use from an LLM (MCP)
+
+The package provides the `section` domain to the `anymcp` host (entry point group
+`anymcp.providers`); it needs no extra dependency. Operations: `catalogue`, `search`,
+`get`, over the compact beam-section catalogue.
+
+```console
+anymcp serve --domains section
+```
+
+Limits: read only. The catalogue is the `catalogue` argument (under `--root`) or the
+installed default (`ANYSECTION_BEAM_DB`, package data, `./beam_sections.sqlite`).
+The default is configured by the user, never chosen by the caller, may lie outside
+the `--root` folders, and every result names the file it came from.
+Dimensions are mm. Resolved properties (SI) and filtering on them need ANYfeSolver.
+A result over the host's size limit is refused; page with `limit` (about 150 sections
+fit). The full property catalogue (`SectionCatalog`) is not offered, because opening
+it writes to the file.
