@@ -21,7 +21,7 @@ dev = ["pytest>=8", "beautifulsoup4>=4.12"]
 [project.scripts]
 anysection = "anysection.cli:main"
 
-[project.entry-points."anymcp.providers"]
+[project.entry-points."anyxmcp.providers"]
 section = "anysection.mcp_provider:provider"
 
 [tool.setuptools.packages.find]

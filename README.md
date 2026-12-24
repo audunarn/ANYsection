@@ -312,12 +312,12 @@ quotations and resources retain their owners’ terms and are not relicensed.
 
 ## Use from an LLM (MCP)
 
-The package provides the `section` domain to the `anymcp` host (entry point group
-`anymcp.providers`); it needs no extra dependency. Operations: `catalogue`, `search`,
+The package provides the `section` domain to the `anyxmcp` host (entry point group
+`anyxmcp.providers`); it needs no extra dependency. Operations: `catalogue`, `search`,
 `get`, over the compact beam-section catalogue.
 
 ```console
-anymcp serve --domains section
+anyxmcp serve --domains section
 ```
 
 Limits: read only. The catalogue is the `catalogue` argument (under `--root`) or the
