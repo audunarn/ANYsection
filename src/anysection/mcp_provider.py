@@ -6,7 +6,7 @@ dimensions (mm) and, when ANYfeSolver is installed, resolved properties (SI).
 Read only.  The full property catalogue (:class:`~anysection.SectionCatalog`)
 is not exposed: opening it writes to the file.
 
-The module describes operations as plain data for the ``anymcp.providers``
+The module describes operations as plain data for the ``anyxmcp.providers``
 contract, version 1.  It imports no MCP or LLM package and no numerics until a
 call needs them.
 """

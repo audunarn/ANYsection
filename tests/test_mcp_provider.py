@@ -27,8 +27,8 @@ def call(catalogue):
 
 
 def test_conforms():
-    pytest.importorskip("anymcp")
-    from anymcp.check import check_target
+    pytest.importorskip("anyxmcp")
+    from anyxmcp.check import check_target
 
     assert check_target("section", TARGET) == []
 
